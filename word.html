@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Microsoft Word | Proyecto Ofimática</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --bg:#060912;
+  --panel:#0c1024;
+  --accent:#4fc3f7;
+  --accent2:#ffb703;
+  --text:#e7ebff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI;
+  background:linear-gradient(180deg,#070b1f,#000);
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 60px;
+}
+
+nav a{
+  color:#cfd3ff;
+  text-decoration:none;
+  margin-left:25px;
+  font-size:14px;
+}
+
+/* ===== BANNER ===== */
+.banner{
+  margin:30px;
+  height:460px;
+  border-radius:35px;
+  overflow:hidden;
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr 420px;
+}
+
+.banner-bg{
+  position:absolute;
+  inset:0;
+  background:url('https://images.unsplash.com/photo-1529070538774-1843cb3265df') center/cover;
+  animation:zoom 30s infinite alternate;
+}
+
+@keyframes zoom{
+  from{transform:scale(1)}
+  to{transform:scale(1.15)}
+}
+
+.banner-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(100deg,rgba(5,8,25,.9),rgba(0,0,0,.6));
+}
+
+.banner-text{
+  position:relative;
+  z-index:2;
+  padding:70px;
+}
+
+.banner-text h2{
+  font-size:58px;
+  font-weight:300;
+  margin:0 0 25px;
+}
+
+.banner-text p{
+  font-size:20px;
+  line-height:1.7;
+  color:#d6dbff;
+}
+
+/* PANEL WORD */
+.word-panel{
+  position:relative;
+  z-index:2;
+  margin:40px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  animation:float 6s ease-in-out infinite;
+}
+
+.word-panel img{
+  width:260px;
+  filter:drop-shadow(0 0 25px rgba(79,195,247,.6));
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+  100%{transform:translateY(0)}
+}
+
+/* ===== CONTENIDO ===== */
+section{
+  max-width:1100px;
+  margin:100px auto;
+  padding:0 40px;
+}
+
+.block{
+  background:var(--panel);
+  padding:45px;
+  border-radius:25px;
+  margin-bottom:45px;
+}
+
+.block h3{
+  margin-top:0;
+  color:var(--accent);
+  font-size:26px;
+}
+
+.block p{
+  line-height:1.8;
+  color:#cfd4ff;
+}
+
+/* ===== VIDEO (YOUTUBE CARD) ===== */
+.video-area{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.video-text h4{
+  color:var(--accent2);
+  font-size:22px;
+  margin-top:0;
+}
+
+.video-text p{
+  line-height:1.7;
+  color:#d3d7ff;
+}
+
+.youtube-card{
+  position:relative;
+  max-width:420px;
+  margin:0 auto;
+  border-radius:22px;
+  overflow:hidden;
+  display:block;
+  box-shadow:0 0 35px rgba(0,0,0,.6);
+  transition:.4s;
+}
+
+.youtube-card:hover{
+  transform:scale(1.04);
+}
+
+.youtube-card img{
+  width:100%;
+  display:block;
+}
+
+.youtube-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.7),
+    rgba(0,0,0,.25),
+    transparent
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:.35s;
+}
+
+.youtube-card:hover .youtube-overlay{
+  opacity:1;
+}
+
+.play-btn{
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background:#ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:32px;
+  color:white;
+  box-shadow:0 0 25px rgba(0,0,0,.7);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Proyecto Ofimática</h1>
+  <nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="excel.html">Excel</a>
+    <a href="word.html">Word</a>
+    <a href="powerpoint.html">PowerPoint</a>
+    <a href="recursos.html">Recursos</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <div class="banner-bg"></div>
+  <div class="banner-overlay"></div>
+
+  <div class="banner-text">
+    <h2>Microsoft Word</h2>
+    <p>
+      Aprende a crear documentos claros, ordenados y profesionales.
+      Word es fundamental para trabajos académicos, informes y proyectos
+      en el entorno educativo.
+    </p>
+  </div>
+
+  <div class="word-panel">
+    <img src="Gemini_Generated_Image_m8o277m8o277m8o2.png" alt="Microsoft Word">
+  </div>
+</section>
+
+<section>
+
+  <div class="block">
+    <h3>¿Qué es Microsoft Word?</h3>
+    <p>
+      Microsoft Word es un procesador de texto que permite redactar,
+      editar y dar formato a documentos digitales.
+    </p>
+  </div>
+
+  <div class="block">
+    <h3>Importancia en la educación</h3>
+    <p>
+      Word permite a los estudiantes presentar trabajos ordenados
+      y mejorar la claridad de sus ideas.
+    </p>
+  </div>
+
+  <div class="block">
+    <h3>Herramientas más utilizadas</h3>
+    <p>
+      Estilos, encabezados, tablas, imágenes, numeración automática
+      y revisión ortográfica.
+    </p>
+  </div>
+
+</section>
+
+<section class="video-area">
+
+  <div class="video-text">
+    <h4>🎥 Word en la práctica</h4>
+    <p>
+      Aprende a estructurar documentos y aplicar formatos
+      básicos de manera clara y profesional.
+    </p>
+  </div>
+
+  <a href="https://youtu.be/uTnz2EvYp0s" target="_blank" class="youtube-card">
+    <img src="https://img.youtube.com/vi/uTnz2EvYp0s/hqdefault.jpg" alt="Video Word">
+    <div class="youtube-overlay">
+      <div class="play-btn">▶</div>
+    </div>
+  </a>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Recursos y Juegos | Proyecto Ofimática</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#050510;
+  --card:#0c1028;
+  --accent:#38f9ff;
+  --accent2:#9b5cff;
+  --text:#e9ecff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI;
+  background:
+    radial-gradient(circle at top,#0b1033,#000),
+    linear-gradient(180deg,#000,#050510);
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:20;
+  backdrop-filter:blur(10px);
+  background:rgba(5,5,15,.6);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 60px;
+}
+
+nav a{
+  color:#cfd3ff;
+  text-decoration:none;
+  margin-left:24px;
+  font-size:14px;
+}
+
+/* ===== BANNER ===== */
+.banner{
+  height:70vh;
+  position:relative;
+  overflow:hidden;
+  border-bottom-left-radius:100px;
+  border-bottom-right-radius:100px;
+}
+
+.banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,#38f9ff55,transparent 60%),
+    radial-gradient(circle at 70% 80%,#9b5cff55,transparent 60%),
+    linear-gradient(120deg,#0b1033,#000);
+  animation:colors 12s infinite alternate;
+}
+
+@keyframes colors{
+  to{filter:hue-rotate(70deg)}
+}
+
+.banner-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 80px;
+  max-width:800px;
+}
+
+.banner-content h1{
+  font-size:60px;
+  font-weight:300;
+  margin:0 0 25px;
+}
+
+.banner-content p{
+  font-size:22px;
+  line-height:1.7;
+  color:#dbe0ff;
+}
+
+/* ===== SECCIONES ===== */
+section{
+  max-width:1200px;
+  margin:140px auto;
+  padding:0 50px;
+}
+
+/* ===== JUEGOS ===== */
+.game{
+  background:linear-gradient(135deg,#0d1340,#20004d);
+  border-radius:35px;
+  padding:45px;
+  margin-bottom:90px;
+  box-shadow:0 0 50px rgba(56,249,255,.15);
+}
+
+.game h3{
+  color:var(--accent2);
+  margin-top:0;
+  font-size:30px;
+}
+
+.game p{
+  color:#d3d7ff;
+  line-height:1.7;
+  margin-bottom:30px;
+}
+
+.game iframe{
+  width:100%;
+  max-width:900px;
+  height:520px;
+  border:none;
+  border-radius:25px;
+  display:block;
+  margin:auto;
+  background:#000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>Proyecto Ofimática</strong>
+  <nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="excel.html">Excel</a>
+    <a href="word.html">Word</a>
+    <a href="powerpoint.html">PowerPoint</a>
+    <a href="recursos.html">Recursos</a>
+  </nav>
+</header>
+
+<!-- ===== BANNER ===== -->
+<section class="banner">
+  <div class="banner-content">
+    <h1>Recursos y Juegos</h1>
+    <p>
+      Pon a prueba tus conocimientos de Word, Excel y PowerPoint
+      mediante juegos interactivos diseñados para aprender de forma
+      divertida y dinámica.
+    </p>
+  </div>
+</section>
+
+<!-- ===== JUEGOS ===== -->
+<section>
+
+  <div class="game">
+    <h3>🎯 Quiz de Ofimática</h3>
+    <p>Evalúa tus conocimientos generales sobre Word, Excel y PowerPoint.</p>
+    <iframe src="https://es.educaplay.com/juego/27309555-quiz_de_ofimatica_word_excel_y_powerpoint.html" allowfullscreen></iframe>
+  </div>
+
+  <div class="game">
+    <h3>🔤 Palabras revueltas</h3>
+    <p>Ordena correctamente conceptos relacionados con la ofimática.</p>
+    <iframe src="https://es.educaplay.com/juego/27309526-ofimatica_scramble.html" allowfullscreen></iframe>
+  </div>
+
+  <div class="game">
+    <h3>🧠 Test Word, Excel y PowerPoint</h3>
+    <p>Responde preguntas para reforzar lo aprendido en clase.</p>
+    <iframe src="https://es.educaplay.com/juego/27309513-ofimatica_word_powerpoint_y_excel.html" allowfullscreen></iframe>
+  </div>
+
+  <div class="game">
+    <h3>🔗 Empareja herramientas</h3>
+    <p>Relaciona cada herramienta con el programa correcto.</p>
+    <iframe src="https://es.educaplay.com/juego/27309504-empareja_herramientas_de_ofimatica.html" allowfullscreen></iframe>
+  </div>
+
+  <div class="game">
+    <h3>🔎 Sopa de letras</h3>
+    <p>Encuentra conceptos de ofimática e informática ocultos.</p>
+    <iframe src="https://es.educaplay.com/juego/27300708-sopa_de_letras_ofimatica_e_informatica.html" allowfullscreen></iframe>
+  </div>
+
+</section>
+
+</body>
+</html>

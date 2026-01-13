@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PowerPoint | Proyecto Ofimática</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#06060d;
+  --pp:#ff5f2e;
+  --pp2:#ffb703;
+  --text:#f5f7ff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,Segoe UI,system-ui;
+  background:
+    radial-gradient(circle at top,#1b0a00,#06060d),
+    linear-gradient(180deg,#000,#06060d);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ===== MENU ===== */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:20;
+  backdrop-filter:blur(10px);
+  background:rgba(5,5,10,.6);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 60px;
+}
+
+nav a{
+  color:#ffd7c2;
+  text-decoration:none;
+  margin-left:24px;
+  font-size:14px;
+}
+
+/* ===== BANNER ===== */
+.banner{
+  height:100vh;
+  position:relative;
+  overflow:hidden;
+  border-bottom-left-radius:120px;
+  border-bottom-right-radius:120px;
+}
+
+.banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 20% 30%,#ff5f2e55,transparent 60%),
+    radial-gradient(circle at 80% 70%,#ffb70355,transparent 60%),
+    linear-gradient(120deg,#0b0b1f,#1b0700);
+  animation:colors 12s infinite alternate;
+}
+
+@keyframes colors{
+  to{filter:hue-rotate(60deg)}
+}
+
+.banner-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:0 80px;
+  max-width:800px;
+}
+
+.banner-content h1{
+  font-size:72px;
+  font-weight:300;
+  margin:0 0 25px;
+}
+
+.banner-content p{
+  font-size:22px;
+  line-height:1.7;
+  color:#ffe7dc;
+}
+
+/* LOGO */
+.pp-logo{
+  position:absolute;
+  right:80px;
+  bottom:120px;
+  width:320px;
+  object-fit:contain;
+  filter:drop-shadow(0 0 35px rgba(255,95,46,.6));
+  animation:float 7s ease-in-out infinite;
+  z-index:2;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-22px)}
+  100%{transform:translateY(0)}
+}
+
+/* ===== MAPA ===== */
+.mind{
+  padding:140px 80px;
+  text-align:center;
+}
+
+.mind h2{
+  font-size:44px;
+  margin-bottom:80px;
+  color:var(--pp2);
+}
+
+.map{
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  flex-wrap:wrap;
+}
+
+.node{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff5f2e,#ffb703);
+  color:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-weight:600;
+  padding:20px;
+  animation:pulse 4s infinite;
+}
+
+@keyframes pulse{
+  50%{transform:scale(1.08)}
+}
+
+/* ===== INFO ===== */
+.story{
+  padding:140px 80px;
+  background:linear-gradient(135deg,#140600,#220b00);
+}
+
+.story h2{
+  font-size:42px;
+  color:var(--pp);
+}
+
+.story p{
+  max-width:900px;
+  font-size:20px;
+  line-height:1.8;
+  margin-top:30px;
+  color:#ffe9df;
+}
+
+/* ===== VIDEO (YOUTUBE CARD) ===== */
+.video-box{
+  padding:140px 80px;
+  text-align:center;
+}
+
+.video-box h2{
+  font-size:40px;
+  margin-bottom:40px;
+}
+
+.youtube-card{
+  position:relative;
+  max-width:420px;
+  margin:0 auto;
+  border-radius:25px;
+  overflow:hidden;
+  display:block;
+  box-shadow:0 0 60px rgba(255,95,46,.6);
+  transition:.4s;
+}
+
+.youtube-card:hover{
+  transform:scale(1.06);
+}
+
+.youtube-card img{
+  width:100%;
+  display:block;
+}
+
+.youtube-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.7),
+    rgba(0,0,0,.25),
+    transparent
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:.35s;
+}
+
+.youtube-card:hover .youtube-overlay{
+  opacity:1;
+}
+
+.play-btn{
+  width:84px;
+  height:84px;
+  border-radius:50%;
+  background:#ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  color:#fff;
+  box-shadow:0 0 30px rgba(0,0,0,.8);
+}
+
+/* ===== CIERRE ===== */
+.end{
+  padding:140px 80px;
+  text-align:center;
+}
+
+.end h2{
+  font-size:42px;
+}
+
+.end p{
+  font-size:20px;
+  max-width:850px;
+  margin:30px auto 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <strong>Proyecto Ofimática</strong>
+  <nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="excel.html">Excel</a>
+    <a href="word.html">Word</a>
+    <a href="powerpoint.html">PowerPoint</a>
+    <a href="recursos.html">Recursos</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <div class="banner-content">
+    <h1>Microsoft PowerPoint</h1>
+    <p>
+      PowerPoint es la herramienta que transforma ideas en presentaciones
+      visuales impactantes, facilitando la comunicación y el aprendizaje.
+    </p>
+  </div>
+
+  <img src="Gemini_Generated_Image_wwcvh5wwcvh5wwcv.png" class="pp-logo" alt="PowerPoint">
+</section>
+
+<section class="mind">
+  <h2>PowerPoint en un vistazo</h2>
+  <div class="map">
+    <div class="node">Presentaciones visuales</div>
+    <div class="node">Animaciones y transiciones</div>
+    <div class="node">Apoyo a exposiciones</div>
+    <div class="node">Uso académico y profesional</div>
+  </div>
+</section>
+
+<section class="story">
+  <h2>¿Para qué sirve PowerPoint?</h2>
+  <p>
+    PowerPoint permite organizar ideas, resumir información y presentar
+    contenidos de forma clara en contextos educativos y profesionales.
+  </p>
+</section>
+
+<section class="video-box">
+  <h2>Aprende PowerPoint paso a paso</h2>
+
+  <a href="https://youtu.be/VjW7CWvyNeQ" target="_blank" class="youtube-card">
+    <img src="https://img.youtube.com/vi/VjW7CWvyNeQ/hqdefault.jpg" alt="Video PowerPoint">
+    <div class="youtube-overlay">
+      <div class="play-btn">▶</div>
+    </div>
+  </a>
+</section>
+
+<section class="end">
+  <h2>Presentar bien marca la diferencia</h2>
+  <p>
+    Dominar PowerPoint mejora la comunicación, la seguridad al exponer
+    y el impacto visual de cualquier presentación.
+  </p>
+</section>
+
+</body>
+</html>

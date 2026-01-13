@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bienvenida</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #0b0f1a, #000);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* EFECTO LUZ */
+body::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,255,255,.15), transparent 70%);
+  top: -200px;
+  left: -200px;
+  animation: mover 12s infinite alternate;
+}
+
+@keyframes mover {
+  to {
+    top: 300px;
+    left: 400px;
+  }
+}
+
+.app {
+  width: 720px;
+  max-width: 95%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* PANTALLAS */
+.pantalla {
+  display: none;
+  animation: aparecer .6s ease;
+}
+
+.pantalla.activa {
+  display: block;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 52px;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+input {
+  width: 65%;
+  padding: 16px;
+  font-size: 18px;
+  border-radius: 40px;
+  border: none;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  text-align: center;
+  outline: none;
+}
+
+button {
+  margin-top: 40px;
+  padding: 14px 48px;
+  border-radius: 40px;
+  border: none;
+  background: linear-gradient(120deg, #00f5d4, #9b5de5);
+  color: #000;
+  font-size: 14px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+/* BIENVENIDA */
+.bienvenida h2 {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.bienvenida p {
+  color: #aaa;
+  font-size: 18px;
+  line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- PANTALLA 1 -->
+  <div class="pantalla activa" id="pantalla1">
+    <h1>¿Cómo te llamas?</h1>
+    <input id="nombre" placeholder="Escribe tu nombre">
+    <button onclick="mostrarBienvenida()">CONTINUAR</button>
+  </div>
+
+  <!-- PANTALLA 2 -->
+  <div class="pantalla bienvenida" id="pantalla2">
+    <h2 id="saludo"></h2>
+    <p>acontinuacion se mostrara un sitio web diseñado especialmente para ti.</p>
+    <p style="margin-top:20px; color:#00f5d4;">
+  Continuando en <span id="contador">6</span> segundos...
+</p>
+  </div>
+
+</div>
+
+<script>
+function mostrarBienvenida() {
+  const nombre = document.getElementById("nombre").value.trim();
+  if (nombre === "") return;
+
+  localStorage.setItem("nombreUsuario", nombre);
+
+  document.getElementById("saludo").innerText = `Bienvenido, ${nombre}`;
+  document.getElementById("pantalla1").classList.remove("activa");
+  document.getElementById("pantalla2").classList.add("activa");
+
+  let tiempo = 6;
+  const contador = document.getElementById("contador");
+
+  const intervalo = setInterval(() => {
+    tiempo--;
+    contador.innerText = tiempo;
+
+    if (tiempo === 0) {
+      clearInterval(intervalo);
+      window.location.href = "inicio.html";
+    }
+  }, 1000);
+}
+
+/* ENTER */
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    mostrarBienvenida();
+  }
+});
+</script>
+
+</body>
+</html>

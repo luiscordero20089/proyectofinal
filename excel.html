@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Microsoft Excel | Proyecto Ofimática</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+:root{
+  --bg:#070b1f;
+  --card:#0f1535;
+  --accent:#38f9ff;
+  --accent2:#9b5cff;
+  --text:#e9ecff;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Inter,system-ui,Segoe UI;
+  background:radial-gradient(circle at top,#0b1033,#000);
+  color:var(--text);
+}
+
+/* ===== HEADER ===== */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+}
+
+header h1{
+  font-size:18px;
+  font-weight:500;
+}
+
+nav a{
+  color:#cfd3ff;
+  text-decoration:none;
+  margin-left:25px;
+  font-size:14px;
+}
+
+/* ===== BANNER ===== */
+.banner{
+  margin:30px;
+  height:460px;
+  border-radius:40px;
+  position:relative;
+  overflow:hidden;
+  padding:60px;
+}
+
+.banner-bg{
+  position:absolute;
+  inset:0;
+  background:url('https://images.unsplash.com/photo-1518770660439-4636190af475')
+  center/cover;
+  animation:bgMove 40s linear infinite;
+}
+
+@keyframes bgMove{
+  from{transform:translateX(0)}
+  to{transform:translateX(-200px)}
+}
+
+.banner-overlay{
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(120deg,rgba(6,10,35,.85),rgba(30,0,70,.75)),
+    radial-gradient(circle at top,rgba(56,249,255,.18),transparent 60%);
+  animation:hue 14s infinite alternate;
+}
+
+@keyframes hue{
+  from{filter:hue-rotate(0deg)}
+  to{filter:hue-rotate(60deg)}
+}
+
+.banner-inner{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:40px;
+  height:100%;
+  align-items:center;
+}
+
+.banner-text h2{
+  font-size:60px;
+  font-weight:300;
+  margin:0 0 20px;
+}
+
+.banner-text p{
+  font-size:20px;
+  color:#dbe0ff;
+  line-height:1.6;
+}
+
+.banner-card{
+  width:100%;
+  height:300px;
+  background-image:url("Gemini_Generated_Image_sh225hsh225hsh22.png");
+  background-size:contain;
+  background-position:center;
+  background-repeat:no-repeat;
+  border-radius:30px;
+  box-shadow:0 0 60px rgba(0,0,0,.45);
+  animation:float 6s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+  100%{transform:translateY(0)}
+}
+
+/* ===== CUADROS ===== */
+.grid{
+  max-width:1200px;
+  margin:90px auto;
+  padding:0 40px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:25px;
+  padding:30px;
+  transition:.4s;
+}
+
+.card:hover{
+  transform:translateY(-12px);
+  box-shadow:0 0 40px rgba(56,249,255,.25);
+}
+
+.card h3{
+  margin-top:0;
+  color:var(--accent);
+}
+
+.card p{
+  line-height:1.7;
+  color:#cdd2ff;
+}
+
+/* ===== VIDEO (YOUTUBE CARD) ===== */
+.video-section{
+  max-width:950px;
+  margin:110px auto;
+  padding:45px;
+  background:linear-gradient(135deg,#0d1340,#20004d);
+  border-radius:35px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px;
+}
+
+.youtube-card{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  display:block;
+  box-shadow:0 0 35px rgba(0,0,0,.5);
+  transition:.4s;
+}
+
+.youtube-card:hover{
+  transform:scale(1.03);
+}
+
+.youtube-card img{
+  width:100%;
+  display:block;
+}
+
+.youtube-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.7),
+    rgba(0,0,0,.25),
+    transparent
+  );
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:.35s;
+}
+
+.youtube-card:hover .youtube-overlay{
+  opacity:1;
+}
+
+.play-btn{
+  width:80px;
+  height:80px;
+  border-radius:50%;
+  background:#ff0000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:34px;
+  color:white;
+  box-shadow:0 0 25px rgba(0,0,0,.6);
+}
+
+.video-section h3{
+  color:var(--accent2);
+  margin-top:0;
+}
+
+.video-section p{
+  color:#cfd3ff;
+  line-height:1.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Proyecto Ofimática</h1>
+  <nav>
+    <a href="inicio.html">Inicio</a>
+    <a href="excel.html">Excel</a>
+    <a href="word.html">Word</a>
+    <a href="powerpoint.html">PowerPoint</a>
+    <a href="recursos.html">Recursos</a>
+  </nav>
+</header>
+
+<section class="banner">
+  <div class="banner-bg"></div>
+  <div class="banner-overlay"></div>
+
+  <div class="banner-inner">
+    <div class="banner-text">
+      <h2>Microsoft Excel</h2>
+      <p>
+        Domina el uso de hojas de cálculo para organizar información,
+        realizar cálculos automáticos y analizar datos de forma eficiente
+        en el entorno académico y cotidiano.
+      </p>
+    </div>
+
+    <div class="banner-card"></div>
+  </div>
+</section>
+
+<section class="grid">
+  <!-- tarjetas sin cambios -->
+</section>
+
+<section class="video-section">
+  <div>
+    <h3>🎥 Aprende Excel desde cero</h3>
+    <p>
+      Observa cómo se crean tablas y se aplican fórmulas básicas.
+      Este video te ayudará a comprender Excel paso a paso
+      de forma clara y práctica.
+    </p>
+  </div>
+
+  <a href="https://youtu.be/wEcmlmR_UQU" target="_blank" class="youtube-card">
+    <img src="https://img.youtube.com/vi/wEcmlmR_UQU/hqdefault.jpg" alt="Video Excel">
+    <div class="youtube-overlay">
+      <div class="play-btn">▶</div>
+    </div>
+  </a>
+</section>
+
+</body>
+</html>
